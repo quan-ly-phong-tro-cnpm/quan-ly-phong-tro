@@ -36,3 +36,10 @@ th { background: #f9fafb; }
 .badge { padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
 .badge.ok { background: #dcfce7; color: #166534; }
 .badge.busy { background: #fee2e2; color: #991b1b; }
+
+.tab { display: none; }
+.tab.active { display: block; }
+.inline-form label { margin: 0; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.inline-form .btn.primary { align-self: flex-end; }
+.gap { margin-bottom: 12px; }
+.content { min-width: 0; overflow-x: auto; }
