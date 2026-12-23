@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý cho thuê phòng trọ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <section id="login-view" class="login-box">
+    <div class="card">
+      <h1>Đăng nhập Chủ trọ</h1>
+      <p class="muted">Tài khoản demo: <b>admin@tro.vn</b> / <b>123456</b></p>
+      <form id="login-form">
+        <label>Email</label>
+        <input type="email" id="login-email" value="admin@tro.vn" required />
+        <label>Mật khẩu</label>
+        <input type="password" id="login-password" value="123456" required />
+        <button type="submit" class="btn primary">Đăng nhập</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="app-view" class="app hidden">
+    <aside class="sidebar">
+      <h2>Nhà Trọ</h2>
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="rooms">Quản lý phòng</button>
+      <button class="nav-btn" data-tab="tenants">Khách thuê</button>
+      <button id="logout-btn" class="btn ghost">Đăng xuất</button>
+    </aside>
+
+    <main class="content">
+      <section id="tab-dashboard" class="tab active">
+        <h1>Tổng quan tháng hiện tại</h1>
+        <div class="stats">
+          <div class="stat-card"><span>Tổng số phòng</span><strong id="stat-total">0</strong></div>
+          <div class="stat-card"><span>Phòng trống</span><strong id="stat-vacant">0</strong></div>
+          <div class="stat-card"><span>Đã thuê</span><strong id="stat-occupied">0</strong></div>
+          <div class="stat-card"><span>Doanh thu dự kiến</span><strong id="stat-revenue">0đ</strong></div>
+        </div>
+      </section>
+
+      <section id="tab-rooms" class="tab">
+        <div class="toolbar">
+          <h1>Quản lý phòng</h1>
+          <div class="filters">
+            <input type="text" id="search-room" placeholder="Tìm mã phòng..." />
+            <select id="filter-status">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="Trống">Trống</option>
+              <option value="Đã thuê">Đã thuê</option>
+            </select>
+            <input type="number" id="max-price" placeholder="Giá tối đa (đ)" />
+          </div>
+        </div>
+
+        <form id="room-form" class="card inline-form">
+          <input type="hidden" id="room-id" />
+          <input type="text" id="room-code" placeholder="Mã phòng (VD: P101)" required />
+          <input type="number" id="room-area" placeholder="Diện tích (m2)" min="5" required />
+          <input type="number" id="room-price" placeholder="Giá thuê (đ)" min="100000" required />
+          <select id="room-status">
+            <option value="Trống">Trống</option>
+            <option value="Đã thuê">Đã thuê</option>
+          </select>
+          <button type="submit" class="btn primary">Lưu phòng</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Mã phòng</th><th>Diện tích</th><th>Giá thuê</th><th>Trạng thái</th><th>Thao tác</th></tr>
+          </thead>
+          <tbody id="rooms-tbody"></tbody>
+        </table>
+      </section>
+
+      <section id="tab-tenants" class="tab">
+        <h1>Quản lý khách thuê</h1>
+        <form id="tenant-form" class="card inline-form">
+          <input type="text" id="tenant-name" placeholder="Họ tên khách" required />
+          <input type="text" id="tenant-phone" placeholder="Số điện thoại" required />
+          <input type="text" id="tenant-cccd" placeholder="CCCD" required />
+          <select id="tenant-room"></select>
+          <button type="submit" class="btn primary">Thêm khách</button>
+        </form>
+
+        <table>
+          <thead>
+            <tr><th>Họ tên</th><th>SĐT</th><th>CCCD</th><th>Phòng</th><th>Xóa</th></tr>
+          </thead>
+          <tbody id="tenants-tbody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
