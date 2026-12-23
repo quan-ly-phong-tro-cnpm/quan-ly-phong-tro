@@ -1,0 +1,3 @@
+.inline-form label { margin: 0; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+.inline-form .btn.primary { align-self: flex-end; }
+.gap { margin-bottom: 12px; }
