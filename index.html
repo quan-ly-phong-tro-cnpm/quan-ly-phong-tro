@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quản lý cho thuê phòng trọ</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="Thịnh.css" />
+  <link rel="stylesheet" href="Đăng.css" />
 </head>
 <body>
   <section id="login-view" class="login-box">
@@ -67,7 +68,6 @@
           <input type="text" id="room-code" placeholder="Mã phòng (VD: P101)" required />
           <input type="number" id="room-area" placeholder="Diện tích (m2)" min="5" required />
           <input type="number" id="room-price" placeholder="Giá thuê (đ)" min="100000" required />
-          
           <button type="submit" class="btn primary">Lưu phòng</button>
         </form>
 
@@ -117,12 +117,12 @@
 
       <section id="tab-reports" class="tab">
         <h1>Thống kê doanh thu và công nợ</h1>
-        
         <table><thead><tr><th>Tháng</th><th>Số hóa đơn</th><th>Tổng tiền</th><th>Đã thu</th><th>Còn nợ</th></tr></thead><tbody id="reports-tbody"></tbody></table>
       </section>
     </main>
   </div>
 
-  <script src="app.js"></script>
+  <script src="Thịnh.js"></script>
+  <script src="Đăng.js"></script>
 </body>
 </html>
