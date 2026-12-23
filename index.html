@@ -28,6 +28,10 @@
       <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
       <button class="nav-btn" data-tab="rooms">Quản lý phòng</button>
       <button class="nav-btn" data-tab="tenants">Khách thuê</button>
+      <button class="nav-btn" data-tab="contracts">Hợp đồng</button>
+      <button class="nav-btn" data-tab="readings">Điện nước</button>
+      <button class="nav-btn" data-tab="invoices">Hóa đơn</button>
+      <button class="nav-btn" data-tab="reports">Thống kê</button>
       <button id="logout-btn" class="btn ghost">Đăng xuất</button>
     </aside>
 
@@ -39,6 +43,8 @@
           <div class="stat-card"><span>Phòng trống</span><strong id="stat-vacant">0</strong></div>
           <div class="stat-card"><span>Đã thuê</span><strong id="stat-occupied">0</strong></div>
           <div class="stat-card"><span>Doanh thu dự kiến</span><strong id="stat-revenue">0đ</strong></div>
+          <div class="stat-card"><span>Đã thu tháng này</span><strong id="stat-paid">0đ</strong></div>
+          <div class="stat-card"><span>Hóa đơn chưa trả</span><strong id="stat-unpaid">0</strong></div>
         </div>
       </section>
 
@@ -61,10 +67,7 @@
           <input type="text" id="room-code" placeholder="Mã phòng (VD: P101)" required />
           <input type="number" id="room-area" placeholder="Diện tích (m2)" min="5" required />
           <input type="number" id="room-price" placeholder="Giá thuê (đ)" min="100000" required />
-          <select id="room-status">
-            <option value="Trống">Trống</option>
-            <option value="Đã thuê">Đã thuê</option>
-          </select>
+          
           <button type="submit" class="btn primary">Lưu phòng</button>
         </form>
 
@@ -80,8 +83,8 @@
         <h1>Quản lý khách thuê</h1>
         <form id="tenant-form" class="card inline-form">
           <input type="text" id="tenant-name" placeholder="Họ tên khách" required />
-          <input type="text" id="tenant-phone" placeholder="Số điện thoại" required />
-          <input type="text" id="tenant-cccd" placeholder="CCCD" required />
+          <input type="text" id="tenant-phone" placeholder="Số điện thoại (10 số)" pattern="0[0-9]{9}" required />
+          <input type="text" id="tenant-cccd" placeholder="CCCD (12 số)" pattern="[0-9]{12}" required />
           <select id="tenant-room"></select>
           <button type="submit" class="btn primary">Thêm khách</button>
         </form>
@@ -92,6 +95,30 @@
           </thead>
           <tbody id="tenants-tbody"></tbody>
         </table>
+      </section>
+
+      <section id="tab-contracts" class="tab">
+        <h1>Hợp đồng thuê</h1>
+        <form id="contract-form" class="card inline-form"><label>Khách thuê<select id="c-tenant" required></select></label><label>Phòng trống<select id="c-room" required></select></label><label>Ngày bắt đầu<input type="date" id="c-start" required /></label><label>Ngày kết thúc<input type="date" id="c-end" required /></label><label>Giá thuê (đ)<input type="number" id="c-price" min="0" required /></label><label>Tiền cọc (đ)<input type="number" id="c-deposit" min="0" required /></label><button type="submit" class="btn primary">Tạo hợp đồng</button></form>
+        <table><thead><tr><th>Khách</th><th>Phòng</th><th>Thời hạn</th><th>Giá thuê</th><th>Tiền cọc</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="contracts-tbody"></tbody></table>
+      </section>
+
+      <section id="tab-readings" class="tab">
+        <h1>Chỉ số điện nước</h1>
+        <form id="reading-form" class="card inline-form"><label>Phòng<select id="m-room" required></select></label><label>Tháng<input type="month" id="m-month" required /></label><label>Điện cũ<input type="number" id="m-eold" min="0" required /></label><label>Điện mới<input type="number" id="m-enew" min="0" required /></label><label>Nước cũ<input type="number" id="m-wold" min="0" required /></label><label>Nước mới<input type="number" id="m-wnew" min="0" required /></label><label>Giá điện (đ/kWh)<input type="number" id="m-eprice" min="0" required value="3500" /></label><label>Giá nước (đ/m³)<input type="number" id="m-wprice" min="0" required value="15000" /></label><button type="submit" class="btn primary">Lưu chỉ số</button></form>
+        <table><thead><tr><th>Tháng</th><th>Phòng</th><th>Điện (cũ, mới)</th><th>Nước (cũ, mới)</th><th>Tiền điện</th><th>Tiền nước</th><th>Thao tác</th></tr></thead><tbody id="readings-tbody"></tbody></table>
+      </section>
+
+      <section id="tab-invoices" class="tab">
+        <h1>Hóa đơn và thanh toán</h1>
+        <form id="invoice-form" class="card inline-form"><label>Phòng<select id="i-room" required></select></label><label>Tháng<input type="month" id="i-month" required /></label><label>Phí dịch vụ (đ)<input type="number" id="i-service" min="0" required value="0" /></label><button type="submit" class="btn primary">Lập hóa đơn</button></form><div class="filters gap"><input type="month" id="f-month" /><select id="f-paid"><option value="ALL">Tất cả</option><option value="true">Đã thanh toán</option><option value="false">Chưa thanh toán</option></select></div>
+        <table><thead><tr><th>Tháng</th><th>Phòng</th><th>Tiền phòng</th><th>Điện</th><th>Nước</th><th>Dịch vụ</th><th>Tổng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="invoices-tbody"></tbody></table>
+      </section>
+
+      <section id="tab-reports" class="tab">
+        <h1>Thống kê doanh thu và công nợ</h1>
+        
+        <table><thead><tr><th>Tháng</th><th>Số hóa đơn</th><th>Tổng tiền</th><th>Đã thu</th><th>Còn nợ</th></tr></thead><tbody id="reports-tbody"></tbody></table>
       </section>
     </main>
   </div>
