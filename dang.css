@@ -1,3 +1,30 @@
-.inline-form label { margin: 0; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
-.inline-form .btn.primary { align-self: flex-end; }
-.gap { margin-bottom: 12px; }
+#tab-contracts .form-group label,
+#tab-utilities .form-group label,
+#tab-invoices .form-group label {
+  margin-bottom: 2px;
+}
+
+#tab-contracts select,
+#tab-utilities select,
+#tab-invoices select {
+  min-width: 160px;
+}
+
+.badge-active {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-ended {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+@media (max-width: 768px) {
+  #tab-contracts .btn,
+  #tab-utilities .btn,
+  #tab-invoices .btn {
+    width: 100%;
+  }
+}
+[hidden] { display: none !important; }
