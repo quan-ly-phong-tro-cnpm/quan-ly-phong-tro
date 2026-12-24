@@ -3,126 +3,392 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản lý cho thuê phòng trọ</title>
-  <link rel="stylesheet" href="Thịnh.css" />
-  <link rel="stylesheet" href="Đăng.css" />
+  <title>Quản Lý Phòng Trọ</title>
+  <link rel="stylesheet" href="./Thịnh.css" />
+  <link rel="stylesheet" href="./Đăng.css" />
 </head>
 <body>
-  <section id="login-view" class="login-box">
-    <div class="card">
-      <h1>Đăng nhập Chủ trọ</h1>
-      <p class="muted">Tài khoản demo: <b>admin@tro.vn</b> / <b>123456</b></p>
-      <form id="login-form">
-        <label>Email</label>
-        <input type="email" id="login-email" value="admin@tro.vn" required />
-        <label>Mật khẩu</label>
-        <input type="password" id="login-password" value="123456" required />
-        <button type="submit" class="btn primary">Đăng nhập</button>
-        <p id="login-error" class="error"></p>
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="loginScreen" class="login-wrapper">
+    <div class="login-card">
+      <h2>Quản Lý Phòng Trọ</h2>
+      <p class="login-subtitle">Đăng nhập tài khoản chủ trọ (Demo)</p>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="admin@tro.vn" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Mật khẩu</label>
+          <input type="password" id="loginPassword" placeholder="123456" required />
+        </div>
+        <p id="loginError" class="error-msg" hidden></p>
+        <button type="submit" class="btn btn-primary btn-full">Đăng nhập</button>
       </form>
+      <div class="login-hint">
+        Tài khoản demo: <strong>admin@tro.vn</strong> / <strong>123456</strong>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <div id="app-view" class="app hidden">
-    <aside class="sidebar">
-      <h2>Nhà Trọ</h2>
-      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
-      <button class="nav-btn" data-tab="rooms">Quản lý phòng</button>
-      <button class="nav-btn" data-tab="tenants">Khách thuê</button>
-      <button class="nav-btn" data-tab="contracts">Hợp đồng</button>
-      <button class="nav-btn" data-tab="readings">Điện nước</button>
-      <button class="nav-btn" data-tab="invoices">Hóa đơn</button>
-      <button class="nav-btn" data-tab="reports">Thống kê</button>
-      <button id="logout-btn" class="btn ghost">Đăng xuất</button>
+  <!-- ỨNG DỤNG CHÍNH -->
+  <div id="appShell" class="app-layout" hidden>
+    <header class="mobile-header">
+      <button id="sidebarToggle" class="menu-toggle" type="button" aria-label="Mở menu">☰</button>
+      <span class="mobile-title">Quản Lý Phòng Trọ</span>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span>🏠 Trọ Manager</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-tab="dashboard" type="button">Dashboard</button>
+        <button class="nav-btn" data-tab="rooms" type="button">Quản lý phòng</button>
+        <button class="nav-btn" data-tab="tenants" type="button">Khách thuê</button>
+        <button class="nav-btn" data-tab="contracts" type="button">Hợp đồng</button>
+        <button class="nav-btn" data-tab="utilities" type="button">Điện nước</button>
+        <button class="nav-btn" data-tab="invoices" type="button">Hóa đơn</button>
+        <button class="nav-btn" data-tab="reports" type="button">Thống kê</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="logoutBtn" class="btn btn-danger btn-full" type="button">Đăng xuất</button>
+      </div>
     </aside>
 
-    <main class="content">
-      <section id="tab-dashboard" class="tab active">
-        <h1>Tổng quan tháng hiện tại</h1>
-        <div class="stats">
-          <div class="stat-card"><span>Tổng số phòng</span><strong id="stat-total">0</strong></div>
-          <div class="stat-card"><span>Phòng trống</span><strong id="stat-vacant">0</strong></div>
-          <div class="stat-card"><span>Đã thuê</span><strong id="stat-occupied">0</strong></div>
-          <div class="stat-card"><span>Doanh thu dự kiến</span><strong id="stat-revenue">0đ</strong></div>
-          <div class="stat-card"><span>Đã thu tháng này</span><strong id="stat-paid">0đ</strong></div>
-          <div class="stat-card"><span>Hóa đơn chưa trả</span><strong id="stat-unpaid">0</strong></div>
+    <div id="sidebarOverlay" class="sidebar-overlay" hidden></div>
+
+    <main class="main-content">
+      <!-- DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <h1>Dashboard</h1>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng số phòng</span>
+            <strong id="kpiTotalRooms" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Phòng trống</span>
+            <strong id="kpiEmptyRooms" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Đã thuê</span>
+            <strong id="kpiOccupiedRooms" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Doanh thu dự kiến</span>
+            <strong id="kpiExpectedRevenue" class="kpi-value">0đ</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Đã thu tháng này</span>
+            <strong id="kpiCollectedMonth" class="kpi-value">0đ</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Hóa đơn chưa trả</span>
+            <strong id="kpiUnpaidInvoices" class="kpi-value">0</strong>
+          </div>
         </div>
       </section>
 
-      <section id="tab-rooms" class="tab">
-        <div class="toolbar">
-          <h1>Quản lý phòng</h1>
-          <div class="filters">
-            <input type="text" id="search-room" placeholder="Tìm mã phòng..." />
-            <select id="filter-status">
-              <option value="ALL">Tất cả trạng thái</option>
+      <!-- QUẢN LÝ PHÒNG -->
+      <section id="tab-rooms" class="tab-panel">
+        <h1>Quản lý phòng</h1>
+        <div class="card">
+          <h3 id="roomFormTitle">Thêm phòng mới</h3>
+          <form id="roomForm" class="form-grid">
+            <input type="hidden" id="roomEditId" />
+            <div class="form-group">
+              <label for="roomCode">Mã phòng (chữ/số, tối đa 15 ký tự)</label>
+              <input type="text" id="roomCode" maxlength="15" pattern="[A-Za-z0-9_-]{1,15}" placeholder="VD: P101" required />
+            </div>
+            <div class="form-group">
+              <label for="roomArea">Diện tích (m²)</label>
+              <input type="number" id="roomArea" min="1" step="0.5" placeholder="20" required />
+            </div>
+            <div class="form-group">
+              <label for="roomPrice">Giá thuê (VNĐ/tháng)</label>
+              <input type="number" id="roomPrice" min="0" step="10000" placeholder="3000000" required />
+            </div>
+            <div class="form-group">
+              <label for="roomStatus">Trạng thái</label>
+              <select id="roomStatus">
+                <option value="Trống">Trống</option>
+                <option value="Đã thuê">Đã thuê</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="roomSubmitBtn" class="btn btn-primary">Lưu phòng</button>
+              <button type="button" id="roomCancelEditBtn" class="btn btn-secondary" hidden>Hủy sửa</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="roomSearch" placeholder="Tìm theo mã phòng..." />
+            <select id="roomFilterStatus">
+              <option value="">Tất cả trạng thái</option>
               <option value="Trống">Trống</option>
               <option value="Đã thuê">Đã thuê</option>
             </select>
-            <input type="number" id="max-price" placeholder="Giá tối đa (đ)" />
+            <input type="number" id="roomFilterMaxPrice" min="0" step="100000" placeholder="Giá tối đa (VNĐ)" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã phòng</th>
+                  <th>Diện tích</th>
+                  <th>Giá thuê</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="roomTableBody"></tbody>
+            </table>
           </div>
         </div>
-
-        <form id="room-form" class="card inline-form">
-          <input type="hidden" id="room-id" />
-          <input type="text" id="room-code" placeholder="Mã phòng (VD: P101)" required />
-          <input type="number" id="room-area" placeholder="Diện tích (m2)" min="5" required />
-          <input type="number" id="room-price" placeholder="Giá thuê (đ)" min="100000" required />
-          <button type="submit" class="btn primary">Lưu phòng</button>
-        </form>
-
-        <table>
-          <thead>
-            <tr><th>Mã phòng</th><th>Diện tích</th><th>Giá thuê</th><th>Trạng thái</th><th>Thao tác</th></tr>
-          </thead>
-          <tbody id="rooms-tbody"></tbody>
-        </table>
       </section>
 
-      <section id="tab-tenants" class="tab">
-        <h1>Quản lý khách thuê</h1>
-        <form id="tenant-form" class="card inline-form">
-          <input type="text" id="tenant-name" placeholder="Họ tên khách" required />
-          <input type="text" id="tenant-phone" placeholder="Số điện thoại (10 số)" pattern="0[0-9]{9}" required />
-          <input type="text" id="tenant-cccd" placeholder="CCCD (12 số)" pattern="[0-9]{12}" required />
-          <select id="tenant-room"></select>
-          <button type="submit" class="btn primary">Thêm khách</button>
-        </form>
+      <!-- KHÁCH THUÊ -->
+      <section id="tab-tenants" class="tab-panel">
+        <h1>Khách thuê</h1>
+        <div class="card">
+          <h3 id="tenantFormTitle">Thêm khách thuê</h3>
+          <form id="tenantForm" class="form-grid">
+            <input type="hidden" id="tenantEditId" />
+            <div class="form-group">
+              <label for="tenantName">Họ và tên</label>
+              <input type="text" id="tenantName" maxlength="60" placeholder="Nguyễn Văn A" required />
+            </div>
+            <div class="form-group">
+              <label for="tenantPhone">Số điện thoại (10 số, bắt đầu 0)</label>
+              <input type="tel" id="tenantPhone" maxlength="10" pattern="0[0-9]{9}" placeholder="0912345678" required />
+            </div>
+            <div class="form-group">
+              <label for="tenantCccd">CCCD (12 số)</label>
+              <input type="text" id="tenantCccd" maxlength="12" pattern="[0-9]{12}" placeholder="001205001122" required />
+            </div>
+            <div class="form-group">
+              <label for="tenantRoomId">Phòng gán</label>
+              <select id="tenantRoomId" required></select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" id="tenantSubmitBtn" class="btn btn-primary">Lưu khách thuê</button>
+              <button type="button" id="tenantCancelEditBtn" class="btn btn-secondary" hidden>Hủy sửa</button>
+            </div>
+          </form>
+        </div>
 
-        <table>
-          <thead>
-            <tr><th>Họ tên</th><th>SĐT</th><th>CCCD</th><th>Phòng</th><th>Xóa</th></tr>
-          </thead>
-          <tbody id="tenants-tbody"></tbody>
-        </table>
+        <div class="card">
+          <div class="filter-bar">
+            <input type="text" id="tenantSearch" placeholder="Tìm theo tên, SĐT, CCCD..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Họ và tên</th>
+                  <th>SĐT</th>
+                  <th>CCCD</th>
+                  <th>Phòng</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="tenantTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <section id="tab-contracts" class="tab">
-        <h1>Hợp đồng thuê</h1>
-        <form id="contract-form" class="card inline-form"><label>Khách thuê<select id="c-tenant" required></select></label><label>Phòng trống<select id="c-room" required></select></label><label>Ngày bắt đầu<input type="date" id="c-start" required /></label><label>Ngày kết thúc<input type="date" id="c-end" required /></label><label>Giá thuê (đ)<input type="number" id="c-price" min="0" required /></label><label>Tiền cọc (đ)<input type="number" id="c-deposit" min="0" required /></label><button type="submit" class="btn primary">Tạo hợp đồng</button></form>
-        <table><thead><tr><th>Khách</th><th>Phòng</th><th>Thời hạn</th><th>Giá thuê</th><th>Tiền cọc</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="contracts-tbody"></tbody></table>
+      <!-- HỢP ĐỒNG -->
+      <section id="tab-contracts" class="tab-panel">
+        <h1>Hợp đồng</h1>
+        <div class="card">
+          <h3>Tạo hợp đồng mới</h3>
+          <form id="contractForm" class="form-grid">
+            <div class="form-group">
+              <label for="contractRoomId">Phòng</label>
+              <select id="contractRoomId" required></select>
+            </div>
+            <div class="form-group">
+              <label for="contractTenantId">Khách thuê</label>
+              <select id="contractTenantId" required></select>
+            </div>
+            <div class="form-group">
+              <label for="contractStartDate">Ngày bắt đầu</label>
+              <input type="date" id="contractStartDate" required />
+            </div>
+            <div class="form-group">
+              <label for="contractEndDate">Ngày kết thúc</label>
+              <input type="date" id="contractEndDate" required />
+            </div>
+            <div class="form-group">
+              <label for="contractDeposit">Tiền cọc (VNĐ)</label>
+              <input type="number" id="contractDeposit" min="0" step="100000" value="3000000" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Tạo hợp đồng</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã HĐ</th>
+                  <th>Phòng</th>
+                  <th>Khách thuê</th>
+                  <th>Thời hạn</th>
+                  <th>Tiền cọc</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="contractTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <section id="tab-readings" class="tab">
-        <h1>Chỉ số điện nước</h1>
-        <form id="reading-form" class="card inline-form"><label>Phòng<select id="m-room" required></select></label><label>Tháng<input type="month" id="m-month" required /></label><label>Điện cũ<input type="number" id="m-eold" min="0" required /></label><label>Điện mới<input type="number" id="m-enew" min="0" required /></label><label>Nước cũ<input type="number" id="m-wold" min="0" required /></label><label>Nước mới<input type="number" id="m-wnew" min="0" required /></label><label>Giá điện (đ/kWh)<input type="number" id="m-eprice" min="0" required value="3500" /></label><label>Giá nước (đ/m³)<input type="number" id="m-wprice" min="0" required value="15000" /></label><button type="submit" class="btn primary">Lưu chỉ số</button></form>
-        <table><thead><tr><th>Tháng</th><th>Phòng</th><th>Điện (cũ, mới)</th><th>Nước (cũ, mới)</th><th>Tiền điện</th><th>Tiền nước</th><th>Thao tác</th></tr></thead><tbody id="readings-tbody"></tbody></table>
+      <!-- ĐIỆN NƯỚC -->
+      <section id="tab-utilities" class="tab-panel">
+        <h1>Điện nước</h1>
+        <div class="card">
+          <h3>Ghi chỉ số điện nước</h3>
+          <form id="utilityForm" class="form-grid">
+            <div class="form-group">
+              <label for="utilityRoomId">Phòng</label>
+              <select id="utilityRoomId" required></select>
+            </div>
+            <div class="form-group">
+              <label for="utilityMonth">Tháng (YYYY-MM)</label>
+              <input type="month" id="utilityMonth" required />
+            </div>
+            <div class="form-group">
+              <label for="elecOld">Điện cũ (kWh)</label>
+              <input type="number" id="elecOld" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="elecNew">Điện mới (kWh)</label>
+              <input type="number" id="elecNew" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="waterOld">Nước cũ (m³)</label>
+              <input type="number" id="waterOld" min="0" required />
+            </div>
+            <div class="form-group">
+              <label for="waterNew">Nước mới (m³)</label>
+              <input type="number" id="waterNew" min="0" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Lưu chỉ số</button>
+            </div>
+          </form>
+          <p class="form-note">Đơn giá mặc định: Điện 3.500đ/kWh · Nước 20.000đ/m³</p>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tháng</th>
+                  <th>Phòng</th>
+                  <th>Điện (Cũ → Mới)</th>
+                  <th>Nước (Cũ → Mới)</th>
+                  <th>Thành tiền</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="utilityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <section id="tab-invoices" class="tab">
-        <h1>Hóa đơn và thanh toán</h1>
-        <form id="invoice-form" class="card inline-form"><label>Phòng<select id="i-room" required></select></label><label>Tháng<input type="month" id="i-month" required /></label><label>Phí dịch vụ (đ)<input type="number" id="i-service" min="0" required value="0" /></label><button type="submit" class="btn primary">Lập hóa đơn</button></form><div class="filters gap"><input type="month" id="f-month" /><select id="f-paid"><option value="ALL">Tất cả</option><option value="true">Đã thanh toán</option><option value="false">Chưa thanh toán</option></select></div>
-        <table><thead><tr><th>Tháng</th><th>Phòng</th><th>Tiền phòng</th><th>Điện</th><th>Nước</th><th>Dịch vụ</th><th>Tổng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody id="invoices-tbody"></tbody></table>
+      <!-- HÓA ĐƠN -->
+      <section id="tab-invoices" class="tab-panel">
+        <h1>Hóa đơn</h1>
+        <div class="card">
+          <h3>Lập hóa đơn tháng</h3>
+          <form id="invoiceForm" class="form-grid">
+            <div class="form-group">
+              <label for="invoiceRoomId">Phòng</label>
+              <select id="invoiceRoomId" required></select>
+            </div>
+            <div class="form-group">
+              <label for="invoiceMonth">Tháng (YYYY-MM)</label>
+              <input type="month" id="invoiceMonth" required />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Lập hóa đơn</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mã HĐơn</th>
+                  <th>Phòng</th>
+                  <th>Tháng</th>
+                  <th>Tiền phòng</th>
+                  <th>Điện nước</th>
+                  <th>Tổng cộng</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="invoiceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
-      <section id="tab-reports" class="tab">
-        <h1>Thống kê doanh thu và công nợ</h1>
-        <table><thead><tr><th>Tháng</th><th>Số hóa đơn</th><th>Tổng tiền</th><th>Đã thu</th><th>Còn nợ</th></tr></thead><tbody id="reports-tbody"></tbody></table>
+      <!-- THỐNG KÊ -->
+      <section id="tab-reports" class="tab-panel">
+        <h1>Thống kê</h1>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng hóa đơn</span>
+            <strong id="repTotalInvoices" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng tiền đã thu</span>
+            <strong id="repTotalCollected" class="kpi-value">0đ</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Tổng còn nợ</span>
+            <strong id="repTotalDebt" class="kpi-value">0đ</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Hợp đồng hiệu lực</span>
+            <strong id="repActiveContracts" class="kpi-value">0</strong>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Chi tiết công nợ theo hóa đơn</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Phòng</th>
+                  <th>Tháng</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
     </main>
   </div>
 
-  <script src="Thịnh.js"></script>
-  <script src="Đăng.js"></script>
+  <script src="./Thịnh.js" defer></script>
+  <script src="./Đăng.js" defer></script>
 </body>
 </html>
